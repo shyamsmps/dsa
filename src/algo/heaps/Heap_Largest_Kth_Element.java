@@ -1,7 +1,6 @@
 package algo.heaps;
 
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.PriorityQueue;
 
 /*
@@ -50,13 +49,17 @@ public class Heap_Largest_Kth_Element {
     }
 
     private static Integer kthLargestElementUsingPriorityQueue(int[] nums, int k) {
-        // we need min heap to find the largest elements so that while removing, we can remove top element
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>(k);
-        for (int i: nums) {
-            minHeap.add(i);
-            // ‼️remove after adding, because, new element may not be needed eventually
-            if (minHeap.size() > k) {
+        // we need min minHeap to find the largest elements so that while removing, we can remove top element
+        if (nums.length == 0) {
+            return -1;
+        }
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        for (int num : nums) {
+            if (minHeap.size() < k) {
+                minHeap.offer(num);
+            } else if (num > minHeap.peek()) {
                 minHeap.poll();
+                minHeap.offer(num);
             }
         }
         return minHeap.peek();
@@ -64,15 +67,15 @@ public class Heap_Largest_Kth_Element {
 
     private static int[] kLargestElementUsingPriorityQueue(int[] nums, int k) {
         // we need min heap to find the largest elements so that while removing, we can remove top element
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>(k);
-        for (int i: nums) {
-            minHeap.add(i);
-            // ‼️remove after adding, because, new element may not be needed eventually
-            if (minHeap.size() > k) {
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        for (int num : nums) {
+            if (minHeap.size() < k) {
+                minHeap.offer(num);
+            } else if (num > minHeap.peek()) {
                 minHeap.poll();
+                minHeap.offer(num);
             }
         }
-        // ‼️weird java syntax, needs the type upfront, can't derive from the collection
         return Arrays.stream(minHeap.toArray(new Integer[0])).mapToInt(Integer::intValue).toArray();
     }
 
