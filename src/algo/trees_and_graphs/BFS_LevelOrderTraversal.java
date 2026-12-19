@@ -16,7 +16,7 @@ Input: root = []
 Output: []
 
  */
-public class LevelOrderTraversal {
+public class BFS_LevelOrderTraversal {
 
     public static void main(String[] args) {
         Integer[][] inputs = {
