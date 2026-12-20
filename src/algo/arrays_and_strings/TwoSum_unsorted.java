@@ -38,7 +38,7 @@ The second train of thought is, without changing the array, can we use additiona
 
 
  */
-public class TwoSum {
+public class TwoSum_unsorted {
 
     public static void main(String[] args) {
         int[][] nums = {{2,7,11,15}, {3,2,4}, {3,3}};
