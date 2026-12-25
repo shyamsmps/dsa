@@ -9,12 +9,12 @@ import java.util.Map;
  Open brackets must be closed by the same type of brackets.
  Open brackets must be closed in the correct order.
  */
-public class ValidParentheses {
+public class Stack_valid_parentheses {
 
     public static void main(String[] args) {
-        String arr[] = {"()[]{}", "(]", "", "["};
-        for (int i=0; i<arr.length; i++) {
-            System.out.println(String.join(", ", arr[i]) + " : " + validParenthesesV1(arr[i]));
+        String[] arr = {"()[]{}", "(]", "", "["};
+        for (String s : arr) {
+            System.out.println(String.join(", ", s) + " : " + validParenthesesV1(s));
         }
 
     }
