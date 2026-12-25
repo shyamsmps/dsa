@@ -18,7 +18,7 @@ import java.util.List;
  * Output: [[1,5]]
  * Explanation: Intervals [1,4] and [4,5] are considered overlapping.
  */
-public class MergeIntervals {
+public class Intervals_merge_intervals {
 
     public static void main(String[] args) {
         int[][] intervals = {{1, 3}, {2, 6}, {8, 10}, {15, 18}};
