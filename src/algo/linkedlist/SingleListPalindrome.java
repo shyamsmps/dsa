@@ -13,6 +13,10 @@ The number of nodes in the list is in the range [1, 10^5].
 0 <= Node.val <= 9
  */
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 public class SingleListPalindrome {
 
     public static void main(String[] args) {
@@ -43,47 +47,29 @@ public class SingleListPalindrome {
             String input = list.toString();
             boolean expected = outputs[i];
 
-            boolean output = isPalindrome(list.getHead());
+            boolean output = isPalindromeUsingAdditionalList(list.getHead());
             System.out.println("isPalindrome. Input: " + input + " | Result: " + output + " | Expected: " + expected + " | Pass: " + (output == expected));
         }
     }
 
-    public static boolean isPalindrome(SingleLinkedList.Node head) {
-        SingleLinkedList.Node head1 = null; // first half reversed
-        SingleLinkedList.Node current = head; // current position in the traversal
-        SingleLinkedList.Node head2 = head; // second half, original
-        int size = 0; // keep track of the number of nodes
-
-        // Traverse the list and reverse the first half
-        while (current != null) {
-            current = current.next;
-            size++;
-            if (size % 2 == 0) { // every alternate time, move one element to first list
-                SingleLinkedList.Node temp = head2;
-                head2 = head2.next;
-                temp.next = head1;
-                head1 = temp;
-            }
+    static boolean isPalindromeUsingAdditionalList(SingleLinkedList.Node head) {
+        List<Integer> list = new ArrayList<>();
+        while (head != null) {
+            list.add(head.val);
+            head = head.next;
         }
-
-        // If the list size is odd, skip the middle element in the first half
-        if (size % 2 != 0) {
-            head2 = head2.next;
-        }
-
-        // Compare the first half (reversed) and the second half
-        while (head1 != null && head2 != null) {
-            if (head1.val != head2.val) {
+        int start = 0, end = list.size()-1;
+        while (start < end) {
+            if (!Objects.equals(list.get(start), list.get(end))) {
                 return false;
             }
-            head1 = head1.next;
-            head2 = head2.next;
+            start++;
+            end--;
         }
-
         return true;
     }
 
-    public boolean isPalindromeStandard(SingleLinkedList.Node head) {
+    public boolean isPalindromeOptimal(SingleLinkedList.Node head) {
         if (head == null || head.next == null) {
             return true; // A list with 0 or 1 nodes is a palindrome
         }
@@ -111,9 +97,6 @@ public class SingleListPalindrome {
             secondHalf = secondHalf.next;
         }
 
-        // Step 4: Restore the list to its original state (optional)
-        reverseList(secondHalfCopy);
-
         return result;
     }
 
@@ -122,7 +105,7 @@ public class SingleListPalindrome {
         SingleLinkedList.Node prev = null;
         SingleLinkedList.Node current = head;
         while (current != null) {
-            SingleLinkedList.Node next = current.next;
+            SingleLinkedList.Node next = current.next; // ℹ️ like a temp when we swap, very important
             current.next = prev;
             prev = current;
             current = next;

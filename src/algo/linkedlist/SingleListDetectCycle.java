@@ -9,6 +9,9 @@ Detect cycle in single linked list
 
  */
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class SingleListDetectCycle {
 
     public static void main(String[] args) {
@@ -41,9 +44,22 @@ public class SingleListDetectCycle {
         while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
-            if (slow == fast) {
+            if (slow == fast) { // ℹ️ this comparison in java is memory location based and not just the value comparision
                 return true;
             }
+        }
+        return false;
+    }
+
+    public boolean hasCycleUsingVisitedHistory(SingleLinkedList.Node head) {
+        Set<SingleLinkedList.Node> visitedNodes = new HashSet<>();
+        SingleLinkedList.Node currentNode = head;
+        while (currentNode != null) {
+            if (visitedNodes.contains(currentNode)) {
+                return true;  // Cycle detected
+            }
+            visitedNodes.add(currentNode);
+            currentNode = currentNode.next;
         }
         return false;
     }
