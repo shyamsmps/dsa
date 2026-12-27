@@ -10,7 +10,7 @@ Both l1 and l2 are sorted in non-decreasing order.
 Refer: https://leetcode.com/problems/merge-two-sorted-lists/
  */
 
-public class SingleListMergeSortedLists {
+public class SingleList_merge_sorted_lists {
 
     public static void main(String[] args) {
         int[][] inputOutputs = {

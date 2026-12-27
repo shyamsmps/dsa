@@ -12,7 +12,7 @@ Detect cycle in single linked list
 import java.util.HashSet;
 import java.util.Set;
 
-public class SingleListDetectCycle {
+public class SingleList_detect_cycle {
 
     public static void main(String[] args) {
         SingleLinkedList.Node head = new SingleLinkedList.Node(1);

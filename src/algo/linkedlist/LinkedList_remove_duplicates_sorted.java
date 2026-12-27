@@ -8,7 +8,7 @@ import static algo.data.structure.classes.ListNode.print;
 /**
  Given the head of a sorted linked list, delete all duplicates such that each element appears only once. Return the linked list sorted as well.
  */
-public class LinkedListRemoveDuplicatesSorted {
+public class LinkedList_remove_duplicates_sorted {
 
     public static void main(String[] args) {
         print(deleteDuplicates(createList(new int[] {1,1,2,2,3})));

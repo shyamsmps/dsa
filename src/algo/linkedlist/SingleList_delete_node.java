@@ -7,7 +7,7 @@ You are given the node to be deleted node. You will not be given access to the f
 All the values of the linked list are unique, and it is guaranteed that the given node node is not the last node in the linked list.
 
  */
-public class SingleListDeleteNode {
+public class SingleList_delete_node {
 
     public static void main(String[] args) {
         int[][] inputs = {

@@ -13,7 +13,7 @@ The number of nodes in the list is sz.
 1 <= n <= sz
  */
 
-public class SingleListRemoveLastNthNode {
+public class SingleList_remove_nth_node_from_end {
 
     public static void main(String[] args) {
         int[][] inputs = {
@@ -66,12 +66,15 @@ public class SingleListRemoveLastNthNode {
     }
 
     public static SingleLinkedList.Node removeNthFromEndOptimized(SingleLinkedList.Node head, int n) {
-        // Step 1: Create a dummy node and point its next to head
+
+        // find previous node of the node to be deleted
+        // create a dummy node pointing to head
         SingleLinkedList.Node dummy = new SingleLinkedList.Node(0, head);
         SingleLinkedList.Node first = dummy;
         SingleLinkedList.Node second = dummy;
 
         // Step 2: Move first pointer n+1 steps forward
+        // alternative: single loop, move previous only if more than n nodes have been scanned
         for (int i = 0; i <= n; i++) {
             first = first.next;
         }
