@@ -30,14 +30,16 @@ public class Heap_k_closest_elements_to_a_target {
 
     static void main() {
         int[][] inputs = {
+                {-1, 0, 1, 4, 6},
                 {1,2,3,4,5},
                 {1,3,5,8,10},
                 {1,1,1,10,10,10},
                 {1},
         };
-        int [] ks = {4, 2, 1, 1};
-        int[] target = {3, 5, 9, 100};
+        int [] ks = {3, 4, 2, 1, 1};
+        int[] target = {1, 3, 5, 9, 100};
         int[][] result = {
+                {-1, 0, 1},
                 {2,3,4,5},
                 {3,5},
                 {10},
