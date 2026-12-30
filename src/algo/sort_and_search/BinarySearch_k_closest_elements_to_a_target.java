@@ -44,7 +44,7 @@ public class BinarySearch_k_closest_elements_to_a_target {
         int [] ks = {4, 2, 1, 1};
         int[] target = {3, 5, 9, 100};
         int[][] result = {
-                {2,3,4,5},
+                {1, 2, 3, 4},
                 {3,5},
                 {10},
                 {1}
@@ -93,9 +93,9 @@ public class BinarySearch_k_closest_elements_to_a_target {
         // range of possible starting index
         // since it is going to be continuous subarray as nums is sorted
         int start = 0, end = nums.length-k;
-        while (start < end) {
+        while (start < end) { // why not start <= end ?
             int mid = start + (end-start)/2;
-            if (target - nums[mid] > nums[mid + k] - target) {
+            if (Math.abs(target - nums[mid]) > Math.abs(target - nums[mid + k])) {
                 start = mid + 1;
             } else {
                 end = mid;
